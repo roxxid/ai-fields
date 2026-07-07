@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ai-fields — plain English form fields</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>ai-fields</h1>
+    <p>
+      Describe a field in plain English. A tiny on-device AI agent compiles it into a live,
+      validating form field &mdash; and a rule-based fallback keeps every field working even
+      with no GPU, no network, and no model loaded.
+    </p>
+    <div id="model-status" class="model-status" data-state="idle">
+      <span class="dot"></span>
+      <span id="model-status-text">On-device AI: idle</span>
+      <button id="enable-ai" type="button">Enable on-device AI</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Fields defined in plain English</h2>
+      <p class="hint">Each input below only has a <code>data-ai-spec</code> attribute. Everything else is generated.</p>
+
+      <form id="demo-form" data-ai-form class="field-grid">
+        <label>
+          Country (initials only)
+          <input
+            name="country"
+            data-ai-spec="I need a country field but I only need the country initials, not the full name"
+          />
+        </label>
+
+        <label>
+          Country (full name)
+          <input name="countryFull" data-ai-spec="country" />
+        </label>
+
+        <label>
+          Currency code
+          <input name="currency" data-ai-spec="currency code, 3 letters like USD" />
+        </label>
+
+        <label>
+          Email
+          <input name="email" data-ai-spec="work email address, always store it lowercase" />
+        </label>
+
+        <label>
+          Name initials (max 2 letters)
+          <input name="initials" data-ai-spec="the person's initials, max 2 letters, uppercase" />
+        </label>
+
+        <label>
+          ZIP code
+          <input name="zip" data-ai-spec="US zip code, 5 or 9 digits" />
+        </label>
+
+        <label>
+          Newsletter?
+          <input name="newsletter" data-ai-spec="yes or no, do they want the newsletter" />
+        </label>
+
+        <label class="custom-spec-row">
+          Try your own spec
+          <input id="custom-input" data-ai-spec="a US phone number" />
+        </label>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>2. The form agent: paste once, fill everything</h2>
+      <p class="hint">
+        Paste a blob of text below (an email signature, an address, anything). The form agent
+        asks the shared on-device model to distribute values across every field above in one call.
+      </p>
+      <textarea id="paste-source" rows="4" placeholder="e.g. Jamie Rivera, jamie.rivera@acme.com, USD, San Francisco CA 94103, USA. Subscribe me to updates."></textarea>
+      <button id="autofill-btn" type="button">Autofill fields from this text</button>
+      <pre id="autofill-result" class="result-box" hidden></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Add a field on the fly</h2>
+      <p class="hint">Type a description and press Enter. A brand new compiled field appears below.</p>
+      <input id="new-spec-input" placeholder="e.g. a 4-digit PIN code" />
+      <div id="dynamic-fields"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
