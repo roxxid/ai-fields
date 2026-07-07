@@ -1,0 +1,16 @@
+{
+  "name": "@ai-fields/react",
+  "version": "0.1.0",
+  "description": "Minimal React bindings for @ai-fields/core — <AiField spec=\"...\"> and <AiForm> components built on the same engine as the vanilla library.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@ai-fields/core": "0.1.0"
+  },
+  "license": "MIT"
+}
