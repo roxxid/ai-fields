@@ -1,0 +1,22 @@
+{
+  "name": "ai-fields",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tiny AI agents that turn a plain-English field description into a live, validating HTML form field.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "demo/react"
+  ],
+  "scripts": {
+    "test": "npm run test --workspace=@ai-fields/core",
+    "serve": "npx --yes serve . -l 4173",
+    "demo:react": "npm run dev --workspace=ai-fields-react-demo",
+    "smoke": "node scripts/e2e-smoke.mjs",
+    "smoke:react": "node scripts/e2e-smoke-react.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  },
+  "license": "MIT"
+}

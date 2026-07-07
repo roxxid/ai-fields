@@ -1,0 +1,25 @@
+{
+  "name": "@ai-fields/core",
+  "version": "0.1.0",
+  "description": "Describe a form field in plain English; a tiny on-device AI agent (with an always-works rule-based fallback) compiles it into a live, validating HTML field.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./worker": "./worker/qwen-worker.js"
+  },
+  "files": [
+    "src",
+    "worker"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.9"
+  },
+  "license": "MIT"
+}
